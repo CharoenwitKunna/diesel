@@ -16,6 +16,7 @@ Increasing the minimal supported Rust version will always be coupled at least wi
 
 * Added `DatabaseErrorInformation::native_code`, the backend's own error code (MySQL and MariaDB error number, SQLite result code)
 * Added `SqliteConnection::in_transaction`, which reports whether SQLite has a transaction open on the connection, including transactions opened or closed by SQL text that Diesel's transaction manager does not track
+* Added `#[query_source(relation)]` to `#[declare_sql_function]`, which declares a function returning a set of rows, such as `json_each` or `generate_series`, whose call is a `FROM` item that can be queried and joined like a table on PostgreSQL and SQLite. Its result columns come from a `diesel::view!`
 
 ### Fixed
 
@@ -25,6 +26,7 @@ Increasing the minimal supported Rust version will always be coupled at least wi
 
 * `SqliteConnection` no longer prepares a cached statement again on each execution if the statement binds a value that the SQLite query planner uses, such as the `LIMIT` of `first()` and `limit()`. This was a performance regression in 2.4.0, visible with SQLite 3.54.1 and newer
 * Fixed undefined behaviour (an abort in debug builds) when SQLite built with `SQLITE_ENABLE_STAT4`, such as the `bundled` build of `libsqlite3-sys`, evaluates a deterministic custom SQL function without arguments while planning a query
+* Third party backends need to set the new `SqlDialect::TableFunctionSyntax` associated type
 
 ## [2.4.1] 2026-12-04
 

@@ -15,6 +15,7 @@ Increasing the minimal supported Rust version will always be coupled at least wi
 ### Added
 
 * Added the PostgreSQL `Jsonpath` SQL type with `String` and `str` support and `diesel print-schema` mapping
+* Added built-in table-valued functions in `diesel::pg::table_functions` that join user tables and views without `allow_tables_to_appear_in_same_query!` declarations
 * Added `DatabaseErrorInformation::native_code`, the backend's own error code (MySQL and MariaDB error number, SQLite result code)
 * Added `SqliteConnection::in_transaction`, which reports whether SQLite has a transaction open on the connection, including transactions opened or closed by SQL text that Diesel's transaction manager does not track
 * Added `#[query_source(relation)]` to `#[declare_sql_function]`, which declares a function returning a set of rows, such as `json_each` or `generate_series`, whose call is a `FROM` item that can be queried and joined like a table on PostgreSQL and SQLite. Its result columns come from a `diesel::view!`
